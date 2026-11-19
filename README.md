@@ -35,7 +35,7 @@ For songs with difficult rhythm, provide a manual BPM override:
 
     python main.py samples/test.mov --style met_gala --music samples/music.mp3 --music-start 13.5 --bpm 120 --output outputs/beats.mp4
 
-For no sound: --silent. Without --music or --silent, MOGG includes the original synthesized *test beat*.
+For no sound: --silent. Without --music or --silent, MOGG includes the newly composed dark-runway *demo groove*.
 
 ## What's improved in v0.2
 
