@@ -1,40 +1,55 @@
-# MOGG AI — First Video Editing Prototype
+# MOGG AI v0.2 — Music-responsive cinematic editor
 
-Video-first cinematic editing system. First version is rule-based, not a trained AI.
+MOGG AI turns a recorded video into a vertical cinematic montage. It currently uses rule-based selection rather than trained AI.
 
-## Setup (Mac)
+## Setup on Mac
 
-```bash
-brew install ffmpeg
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+Install FFmpeg with Homebrew: brew install ffmpeg
 
-## Make an edit
+Create and activate a Python virtual environment, then install requirements:
 
-Record a video and save it as `samples/clip.mp4`, then run:
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
 
-```bash
-python main.py samples/clip.mp4 --style met_gala --output outputs/met_gala.mp4
-```
+## Try it with a video
 
-Other styles: `dark_cinematic`, `classic_editorial`. Provide licensed audio with `--music music.mp3` or use `--silent`. Without either option, an original synthetic placeholder beat is generated.
+Save your recording at samples/test.mov or samples/test.mp4. Run:
 
-Output: 540x960 H.264 MP4 with AAC audio, plus JSON shot plan.
+    python main.py samples/test.mov --style met_gala --output outputs/first_edit.mp4
+    open outputs/first_edit.mp4
+
+Available styles: met_gala, dark_cinematic, classic_editorial.
+
+## Use your own audio and synchronize cuts
+
+Use only a song you have the right to use in the exported video. Keep the audio file local (for example, samples/music.mp3).
+
+    python main.py samples/test.mov --style met_gala --music samples/music.mp3 --output outputs/met_gala_music.mp4
+
+MOGG estimates strong audio transients and adjusts clip lengths to the detected rhythmic hits. If the song has a long intro, jump to the good part:
+
+    python main.py samples/test.mov --style dark_cinematic --music samples/music.mp3 --music-start 13.5 --output outputs/dark_edit.mp4
+
+For songs with difficult rhythm, provide a manual BPM override:
+
+    python main.py samples/test.mov --style met_gala --music samples/music.mp3 --music-start 13.5 --bpm 120 --output outputs/beats.mp4
+
+For no sound: --silent. Without --music or --silent, MOGG includes the newly composed dark-runway *demo groove*.
+
+## What's improved in v0.2
+
+- Approximate automatic beat/onset detection; optional BPM override and music start offset.
+- Brief paparazzi-style flashes on cuts.
+- Animated per-frame zoom, film grain, sharpening, and vignette.
+- Stronger differentiated color grades, punchier cuts.
+- Audio fades and limiter.
+- Saves the output MP4 and a JSON shot plan with detected beats.
+
+## Limitations
+
+This is an explainable rule-based prototype. Beat detection is approximate. Styles do not magically add Met Gala backgrounds or make people move in ways they never moved. User videos and audio are excluded by .gitignore. Do not commit copyrighted music, others' private footage, or secrets.
 
 ## Tests
 
-```bash
-python -m pytest -q
-```
-
-## Architecture
-
-- `mogg/inspector.py`: read MP4, score sampled frames for exposure, sharpness, motion.
-- `mogg/director.py`: select separated strong moments; style parameters.
-- `mogg/renderer.py`: apply zoom, color, fades and concatenate with FFmpeg.
-- `mogg/soundtrack.py`: original synthesized beat for development only.
-- `main.py`: CLI entry point.
-
-Current limits: heuristic selection (not trained AI), no face/semantic recognition, very simple music, no true generative motion. Real footage and quality shot composition matter. Never commit private videos or others' photos without permission.
+    python -m pytest -q
