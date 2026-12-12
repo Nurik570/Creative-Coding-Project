@@ -31,7 +31,3 @@ The app rotates usable local audio in `~/Library/Application Support/MOGG AI/mus
 Swift/AppKit and AVFoundation handle capture, consent and playback. Python/OpenCV samples motion and approximate face and smile cues. The local rule-based planner chooses an aesthetic reference and an opening dedication. FFmpeg encodes and checks the film.
 
 Run `bash verify.command` from the extracted folder to check dependencies, run the regression suite and render three temporary films. See TEST_RESULTS.txt for the original exhibition release checks and cleanup verification status.
-
-## Development attribution
-
-Developed by Mukashov Nurazim and Shixin Dong with AI-assisted coding (OpenAI Codex). See the course documentation for the team’s specific contributions and external resources.
