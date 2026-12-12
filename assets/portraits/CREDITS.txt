@@ -1,0 +1,10 @@
+Project presentation originals from Cult_of_Appearance_Portraits_Aligned.pptx: Francisco Lachowski, Henry Cavill and Adriana Lima.
+Brad Pitt: https://github.com/cybermjd/Brad-Pitt/blob/main/images/Brad%20Pitt.jpg
+Angelina Jolie and Bradley Cooper: https://github.com/timesler/facenet-pytorch/tree/master/data/test_images
+Scarlett Johansson  https://github.com/AndrewAdelMoawad/ScarlettJohansson/blob/HEAD/image/personal/1118full-scarlett-johansson.jpg
+Natalie Portman  https://github.com/DerFunkeLeben/natalie-portman-fansite/blob/HEAD/img/portman2.jpg
+Jackie Chan: https://github.com/koreanjones/tributepage/blob/HEAD/img/jackie.jpg
+Lionel Messi: https://github.com/chris-melvin/tributepage/blob/HEAD/img/Barcelona.jpg
+Cristiano Ronaldo: https://github.com/alisultan2047-art/Cristiano-Ronaldo-Tribute/blob/HEAD/assets/celebration.jpg
+Neymar: https://github.com/ti-limaa/N-J-R/blob/HEAD/tribute/assets/images/neymar.jpg
+Taylor Swift: https://github.com/NandithaChowdhary/OIBSIP-TaylorSwift-TributePage/blob/HEAD/images/eras%20tour%20hd.jpg
