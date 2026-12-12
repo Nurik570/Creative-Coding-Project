@@ -1,4 +1,4 @@
-"""MOGG IMPACT — automatic live music-video editing, no website or API."""
+"""MOGG Premiere — local automatic music-video editing."""
 import argparse, hashlib, json, math, platform, shutil, subprocess, tempfile, time
 from pathlib import Path
 import cv2
@@ -401,7 +401,7 @@ class Renderer:
         return partial
 
 def main():
-    p=argparse.ArgumentParser(description='MOGG FINAL | local autonomous edit engine')
+    p=argparse.ArgumentParser(description='MOGG Premiere | local editing engine')
     p.add_argument('--video',type=Path);p.add_argument('--music',type=Path);p.add_argument('--camera',type=int,default=0);p.add_argument('--output',type=Path);p.add_argument('--no-open',action='store_true');p.add_argument('--full-hd',action='store_true');p.add_argument('--reuse',action='store_true');p.add_argument('--no-flash',action='store_true',help='Disable exposure pops and film burns');p.add_argument('--portrait',action='store_true',help='Crop to the central 9:16 area before inspection');p.add_argument('--mirror',action='store_true',help='Mirror native camera footage once before analysis');p.add_argument('--save-portrait',action='store_true',help='Keep only the normalized portrait recovery copy');p.add_argument('--library',type=Path,default=ROOT/'music');p.add_argument('--history',type=Path);p.add_argument('--cache',type=Path);p.add_argument('--compact',action='store_true',help='540p diagnostic render');a=p.parse_args()
     if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):p.error('Install FFmpeg: brew install ffmpeg')
     out=(a.output or ROOT/'outputs'/f'MOGG_{time.strftime("%Y%m%d_%H%M%S")}.mp4').resolve();out.parent.mkdir(parents=True,exist_ok=True)

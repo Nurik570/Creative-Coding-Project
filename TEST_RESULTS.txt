@@ -1,3 +1,5 @@
-Premiere 1.8 exhibition checks
-13 regression tests and three end-to-end smoke exports passed. Shixin/FASHION exported with H.264 video and AAC audio at 720x1280, 30 fps and 10.8 seconds. Nine shots, four distinct montage/reveal effects and six measured in-shot audio accents. No whole-shot monochrome or speed ramps in this export.
+Premiere 1.8 exhibition checks (historical, before submission cleanup)
+13 regression tests and three end-to-end smoke exports passed. An exhibition preview exported with H.264 video and AAC audio at 720x1280, 30 fps and 10.8 seconds. Nine shots, four distinct montage/reveal effects and six measured in-shot audio accents. No whole-shot monochrome or speed ramps in this export.
 All 13 draw entries have a locally bundled JPEG and framing coordinates. Native playback-end checks covered all three celebrity pools and a full-screen Jackie Chan reveal at 1920x1080 and 1280x800. The venue camera, speakers and projector were not exercised.
+
+Submission cleanup: one portrait and its selection/framing/credit entries removed. The remaining 12 entries were checked for consistency. Native macOS build and playback must be reverified after cleanup.

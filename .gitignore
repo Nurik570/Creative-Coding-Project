@@ -1,0 +1,15 @@
+# Local build and runtime artifacts
+.DS_Store
+__MACOSX/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.app/
+build/
+outputs/
+captures/
+cache/
+engine/music/*
+.env
+.env.*

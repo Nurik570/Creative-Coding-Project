@@ -351,10 +351,10 @@ final class NativeCamera: NSObject, AVCaptureFileOutputRecordingDelegate {
         canvas.needsLayout=true;canvas.layoutSubtreeIfNeeded()
     }
     private func alert(_ title:String,_ msg:String) { let a=NSAlert(); a.messageText=title;a.informativeText=msg;a.runModal() }
-    private func consent() -> Bool { let a=NSAlert(); a.messageText="Ready for your scene?"; a.informativeText="We record 24 seconds locally and show your finished edit on the selected display. No face identification or uploads. You may ask us to delete the session."; let box = NSStackView()
+    private func consent() -> Bool { let a=NSAlert(); a.messageText="Ready for your scene?"; a.informativeText="We record 24 seconds locally and show your finished edit on the selected display. No face identification or uploads. Your edit and a recovery recording are saved locally until deleted. You may ask us to delete the session."; let box = NSStackView()
         box.orientation = .vertical
         box.alignment = .leading
-        box.addArrangedSubview(NSTextField(labelWithString:"Celebrity draw after your film"))
+        box.addArrangedSubview(NSTextField(labelWithString:"Random celebrity draw after your film (not facial similarity)"))
         let choice = NSPopUpButton(frame:.zero,pullsDown:false)
         choice.addItems(withTitles:["Men","Women","Anyone"])
         box.addArrangedSubview(choice)
@@ -435,7 +435,7 @@ final class NativeCamera: NSObject, AVCaptureFileOutputRecordingDelegate {
         if fm.fileExists(atPath:recovery.path){if owned,input.path.hasPrefix(captures.path+"/"){try? fm.removeItem(at:input)};lastInput=recovery;lastOwnedInput=true}
         let report=dest.deletingPathExtension().appendingPathExtension("json");let data=(try? Data(contentsOf:report)).flatMap{try? JSONSerialization.jsonObject(with:$0)} as? [String:Any];let match=data?["match"] as? [String:Any];let profile=match?["profile"] as? String ?? "Your cinematic style";
         let men = ["Jackie Chan", "Brad Pitt", "Bradley Cooper", "Henry Cavill", "Francisco Lachowski", "Cristiano Ronaldo", "Lionel Messi", "Neymar"]
-        let women = ["Adriana Lima", "Angelina Jolie", "Natalie Portman", "Scarlett Johansson", "Taylor Swift"]
+        let women = ["Adriana Lima", "Angelina Jolie", "Scarlett Johansson", "Taylor Swift"]
         revealNames = (celebrityPool == 0 ? men : celebrityPool == 1 ? women : men + women).shuffled()
         revealNames = Array(revealNames.prefix(5))
         matchTitle = revealNames.last ?? "Your celebrity draw"
